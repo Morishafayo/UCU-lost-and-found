@@ -2,7 +2,7 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
-
+const db = require('./config/db');
 const app = express();
 
 // Middleware
@@ -20,3 +20,9 @@ const PORT = 5000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+app.get('/api/test', (req, res) => {
+    db.query('SHOW TABLES', (err, rows) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json(rows);
+    });
+  });
