@@ -2,7 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
-import ReportItems from "./pages/ReportItems";
+import ReportItem from "./pages/ReportItems";
 import MyReports from "./pages/MyReports";
 import Login from "./pages/Login";
 
