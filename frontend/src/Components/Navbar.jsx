@@ -10,19 +10,35 @@ export default function Navbar() {
     navigate("/");
   };
 
+  const linkStyle = { color: "#fff" };
+
   return (
-    <nav style={{ display: "flex", gap: 16, padding: 12, background: "#1f3a6e" }}>
-      <Link to="/" style={{ color: "#fff" }}>Home</Link>
+    <nav
+      style={{
+        display: "flex",
+        gap: 16,
+        padding: 12,
+        background: "#1f3a6e",
+      }}
+    >
+      <Link to="/" style={linkStyle}>Home</Link>
+
       {user ? (
         <>
-          <Link to="/report" style={{ color: "#fff" }}>Report Item</Link>
-          <Link to="/my-reports" style={{ color: "#fff" }}>My Reports</Link>
+          <Link
+            to={user.role === "admin" ? "/admin" : "/dashboard"}
+            style={linkStyle}
+          >
+            Dashboard
+          </Link>
+          <Link to="/report" style={linkStyle}>Report Item</Link>
+          <Link to="/my-reports" style={linkStyle}>My Reports</Link>
           <button onClick={handleLogout}>Logout</button>
         </>
       ) : (
         <>
-          <Link to="/login" style={{ color: "#fff" }}>Login</Link>
-          <Link to="/register" style={{ color: "#fff" }}>Register</Link>
+          <Link to="/login" style={linkStyle}>Login</Link>
+          <Link to="/register" style={linkStyle}>Register</Link>
         </>
       )}
     </nav>

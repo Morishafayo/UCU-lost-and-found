@@ -5,6 +5,9 @@ import ItemCard from '../components/ItemCard';
 import Alert from '../components/Alert';
 
 export default function MyReports() {
+  return <h1>Report Items</h1>;
+}
+export default function MyReports() {
   const location = useLocation();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);

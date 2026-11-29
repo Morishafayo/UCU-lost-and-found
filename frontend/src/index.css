@@ -108,4 +108,11 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+
+}
+.logo {
+  display: block;
+  margin: 0 auto 1rem;
+  width: 240px;
+  height: auto;
 }

@@ -5,6 +5,9 @@ import { useAuth } from "../context/AuthContext";
 import FormField from "../components/FormField";
 import Alert from "../components/Alert";
 
+export default function ReportItems() {
+  return <h1>Report Items</h1>;
+}
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
@@ -27,6 +30,7 @@ export default function Login() {
       if (!res.ok) return setError(data.message || "Login failed");
       login(data.user, data.token);
       navigate("/my-reports");
+      navigate('/dashboard');
     } catch {
       setError("Cannot reach the server. Is the backend running on port 5000?");
     }

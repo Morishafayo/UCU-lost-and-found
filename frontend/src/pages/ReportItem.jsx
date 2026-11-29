@@ -5,7 +5,9 @@ import FormField from '../components/FormField';
 import Alert from '../components/Alert';
 import { CATEGORIES, LOCATIONS } from '../constants';
 
-export default function ReportItem() {
+export default function ReportItems() {
+  return <h1>Report Items</h1>;
+}
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [form, setForm] = useState({
@@ -109,7 +111,15 @@ export default function ReportItem() {
           <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhoto(e.target.files[0] || null)} />
           {errors.photo && <p className="error-text" role="alert">{errors.photo}</p>}
         </div>
-
+        {user ? (
+  <p>
+    <Link to={user.role === 'admin' ? '/admin' : '/dashboard'}>Go to my Dashboard</Link>
+  </p>
+) : (
+  <p>
+    <Link to="/login">Login</Link> | <Link to="/register">Register</Link>
+  </p>
+)}
         <button type="submit" className="btn" disabled={loading}>{loading ? 'Submitting...' : 'Submit report'}</button>
       </form>
     </main>
