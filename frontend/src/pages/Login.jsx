@@ -5,9 +5,6 @@ import { useAuth } from "../context/AuthContext";
 import FormField from "../components/FormField";
 import Alert from "../components/Alert";
 
-export default function ReportItems() {
-  return <h1>Report Items</h1>;
-}
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");

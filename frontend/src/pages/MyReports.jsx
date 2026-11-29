@@ -7,7 +7,6 @@ import Alert from '../components/Alert';
 export default function MyReports() {
   return <h1>Report Items</h1>;
 }
-export default function MyReports() {
   const location = useLocation();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,4 +29,3 @@ export default function MyReports() {
       <div className="grid">{items.map((i) => <ItemCard key={i.id} item={i} />)}</div>
     </main>
   );
-}
