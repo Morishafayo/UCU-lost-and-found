@@ -13,14 +13,11 @@ export default function Layout() {
     <div className="app">
       <aside className="sidebar">
         <NavLink to="/" end>Home</NavLink>
-        <NavLink to="/dashboard">Dashboard</NavLink>
-        <NavLink to="/report-items">Report Items</NavLink>
-        <NavLink to="/my-reports">My Reports</NavLink>
+      
       </aside>
 
       <div className="main">
         <header className="topbar">
-          <button onClick={logout}>Logout</button>
         </header>
         <div className="content">
           <Outlet />
