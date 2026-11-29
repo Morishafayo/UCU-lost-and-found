@@ -16,3 +16,7 @@ export function ProtectedRoute({ children }) {
 }
 
 export default ProtectedRoute;
+// If adminOnly is true and user.role !== 'admin', redirect to /dashboard
+if (adminOnly && user.role !== 'admin') {
+  return <Navigate to="/dashboard" />;
+}
