@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import api from "../api/axios";
-import FormField from "../components/FormField";
-import Alert from "../components/Alert";
+import FormField from "../Components/FormField";
+import Alert from "../Components/Alert";
 import { CATEGORIES, LOCATIONS } from "../constants";
 
 export default function ReportItem() {

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_URL } from "../constants";
 import { useAuth } from "../context/AuthContext";
-import FormField from "../components/FormField";
-import Alert from "../components/Alert";
+import FormField from "../Components/FormField";
+import Alert from "../Components/Alert";
 
 export default function Login() {
  const [form, setForm] = useState({ email: "", password: "", role: "student" });

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import api from "../api/axios";
-import Alert from "../components/Alert";
+import Alert from "../Components/Alert";
 
 export default function MyReports() {
   const location = useLocation();
