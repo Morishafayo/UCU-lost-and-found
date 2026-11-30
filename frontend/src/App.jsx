@@ -11,6 +11,10 @@ import AdminDashboard from "./pages/AdminDashboard";
 import ReportItem from "./pages/ReportItem";
 import MyReports from "./pages/MyReports";
 
+import ManageClaims from "./pages/ManageClaims";
+import AllItems from "./pages/AllItems";
+import PendingClaims from "./pages/PendingClaims";
+
 export default function App() {
   return (
     <Routes>
@@ -54,6 +58,30 @@ export default function App() {
           element={
             <ProtectedRoute role="admin">
               <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/claims"
+          element={
+            <ProtectedRoute role="admin">
+              <ManageClaims />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/items"
+          element={
+            <ProtectedRoute role="admin">
+              <AllItems />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/pending-claims"
+          element={
+            <ProtectedRoute role="admin">
+              <PendingClaims />
             </ProtectedRoute>
           }
         />
