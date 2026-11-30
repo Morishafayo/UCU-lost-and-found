@@ -43,15 +43,16 @@ router.post('/login', (req, res) => {
   db.query('SELECT * FROM users WHERE email = ?', [email], async (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
     if (rows.length === 0) {
-      return res.status(401).json({ error: 'Invalid email or password' });
-    }
+  console.log("NO USER FOUND for:", email);
+  return res.status(401).json({ error: 'Invalid email or password (no user)' });
+}
 
-    const user = rows[0];
-    const match = await bcrypt.compare(password, user.password_hash);
-    if (!match) {
-      return res.status(401).json({ error: 'Invalid email or password' });
-    }
-
+const user = rows[0];
+console.log("HASH FROM DB:", user.password_hash, "LENGTH:", user.password_hash?.length);
+const match = await bcrypt.compare(password, user.password_hash);
+if (!match) {
+  return res.status(401).json({ error: 'Invalid email or password (bad password)' });
+}
     const token = jwt.sign(
       { id: user.id, role: user.role },
       process.env.JWT_SECRET,

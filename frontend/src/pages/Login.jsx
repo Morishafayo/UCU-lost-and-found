@@ -24,8 +24,8 @@ export default function Login() {
         body: JSON.stringify(form),
       });
       const data = await res.json();
-      if (!res.ok) return setError(data.message || "Login failed");
-      login(data.user, data.token);
+      if (!res.ok) return setError(data.data.error|| "Login failed");
+      login(data);
       navigate(data.user.role === "admin" ? "/admin" : "/dashboard");
     } catch {
       setError("Cannot reach the server. Is the backend running on port 5000?");
