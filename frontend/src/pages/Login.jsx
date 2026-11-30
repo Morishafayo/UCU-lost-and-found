@@ -6,7 +6,7 @@ import FormField from "../components/FormField";
 import Alert from "../components/Alert";
 
 export default function Login() {
-  const [form, setForm] = useState({ email: "", password: "" });
+ const [form, setForm] = useState({ email: "", password: "", role: "student" });
   const [error, setError] = useState("");
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -26,12 +26,12 @@ export default function Login() {
       const data = await res.json();
       if (!res.ok) return setError(data.message || "Login failed");
       login(data.user, data.token);
-      navigate("/my-reports");
-      navigate('/dashboard');
+      navigate(data.user.role === "admin" ? "/admin" : "/dashboard");
     } catch {
       setError("Cannot reach the server. Is the backend running on port 5000?");
     }
   };
+  
 
   return (
     <div style={{ maxWidth: 400, margin: "40px auto", padding: 16 }}>

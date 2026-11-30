@@ -12,7 +12,7 @@ export default function Home() {
         alt="Uganda Christian University logo"
         style={{ height: 150, display: "block", margin: "0 auto 30px" }}
       />
-      <h2>UCU Campus Lost and Found</h2>
+      <h2>UCU Campus Lost and Found</h2> 
       <p>Report a lost item or check if someone has found it.</p>
 
       {user ? (
