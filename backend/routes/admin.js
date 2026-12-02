@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const db = require('../db'); // your mysql2 promise pool
+const db = require('../config/db').promise();
 const { requireAuth, requireAdmin } = require('../middleware/auth');
 router.use(requireAuth, requireAdmin);
 

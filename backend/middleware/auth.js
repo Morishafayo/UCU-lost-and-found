@@ -7,3 +7,5 @@ exports.requireAuth = (req, res, next) => {
 exports.requireAdmin = (req, res, next) =>
   req.user?.role === 'admin' ? next()
   : res.status(403).json({ message: 'Administrators only.' });
+  exports.verifyToken = exports.requireAuth;
+  
