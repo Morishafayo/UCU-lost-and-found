@@ -10,7 +10,7 @@ export default function UserDashboard() {
   useEffect(() => {
     async function loadData() {
       try {
-        const token = sessionStorage.getItem('token');
+        const token = localStorage.getItem('token');
         // Change this URL to match your backend
         const res = await fetch('http://localhost:5000/api/items/mine', {
           headers: { Authorization: `Bearer ${token}` },

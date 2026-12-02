@@ -17,7 +17,7 @@ export default function AdminDashboard() {
     async function loadData() {
       try {
         // Change these URLs to match your backend
-        const token = sessionStorage.getItem('token');
+        const token = localStorage.getItem('token');
         const headers = { Authorization: `Bearer ${token}` };
 
         const [itemsRes, usersRes, claimsRes] = await Promise.all([

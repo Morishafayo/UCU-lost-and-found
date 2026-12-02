@@ -21,11 +21,12 @@ export function AuthProvider({ children }) {
     setUser(data.user);
   };
 
-  const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    setUser(null);
-  };
+ const logout = () => {
+  setUser(null);
+  setToken(null);
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+};
 
   return (
     <AuthContext.Provider value={{ user, login, logout }}>
