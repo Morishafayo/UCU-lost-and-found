@@ -5,12 +5,11 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
-    navigate("/");
-  };
-
-  const linkStyle = { color: "#fff" };
+ const handleLogout = () => {
+  localStorage.removeItem('token');
+  navigate('/login');
+}
+  const linkStyle = { color: "rgb(205, 98, 98)" };
 
   return (
     <nav
