@@ -1,47 +1,80 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { API_URL } from "../constants";
-import { useAuth } from "../context/AuthContext";
-import FormField from "../Components/FormField";
-import Alert from "../Components/Alert";
+import { useState } from 'react';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import api from '../api/Axios';
+import { useAuth } from '../context/AuthContext';
+import Field from '../Components/Field';
+import Notice from '../Components/Notice';
+import { errorMessage, homeFor } from '../utils';
+
+const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 
 export default function Login() {
- const [form, setForm] = useState({ email: "", password: "", role: "student" });
-  const [error, setError] = useState("");
-  const { login } = useAuth();
+  const { user, login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const [form, setForm] = useState({ email: '', password: '' });
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  // Already logged in: go straight to your own page
+  if (user) return <Navigate to={homeFor(user)} replace />;
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
+    setMessage('');
+
+    const found = {};
+    if (!EMAIL_PATTERN.test(form.email.trim()))
+      found.email = 'Enter a valid email address, for example name@ucu.ac.ug.';
+    if (!form.password) found.password = 'Enter your password.';
+    setErrors(found);
+    if (Object.keys(found).length) return;
+
+    setLoading(true);
     try {
-      const res = await fetch(`${API_URL}/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+      const { data } = await api.post('/auth/login', {
+        email: form.email.trim(),
+        password: form.password,
       });
-      const data = await res.json();
-      if (!res.ok) return setError(data.data.error|| "Login failed");
       login(data);
-      navigate(data.user.role === "admin" ? "/admin" : "/dashboard");
-    } catch {
-      setError("Cannot reach the server. Is the backend running on port 5000?");
+      navigate(homeFor(data.user), { replace: true });
+    } catch (err) {
+      setMessage(errorMessage(err, 'Incorrect email or password.'));
+    } finally {
+      setLoading(false);
     }
   };
-  
 
   return (
-    <div style={{ maxWidth: 400, margin: "40px auto", padding: 16 }}>
-      <h2>Login</h2>
-      <Alert message={error} />
-      <form onSubmit={handleSubmit}>
-        <FormField label="Email" type="email" name="email" value={form.email} onChange={handleChange} />
-        <FormField label="Password" type="password" name="password" value={form.password} onChange={handleChange} />
-        <button type="submit">Login</button>
+    <section>
+      <h1>Log in</h1>
+
+      {location.state?.registered && (
+        <Notice type="success">Your account was created. Log in to continue.</Notice>
+      )}
+      <Notice>{message}</Notice>
+
+      <form className="form" onSubmit={handleSubmit} noValidate>
+        <Field id="email" label="Email" error={errors.email}>
+          <input name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} />
+        </Field>
+
+        <Field id="password" label="Password" error={errors.password}>
+          <input name="password" type="password" autoComplete="current-password" value={form.password} onChange={handleChange} />
+        </Field>
+
+        <button className="button" type="submit" disabled={loading}>
+          {loading ? 'Logging in...' : 'Log in'}
+        </button>
       </form>
-    </div>
+
+      <p>
+        New here? <Link to="/register">Create an account</Link>
+      </p>
+    </section>
   );
 }

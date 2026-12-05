@@ -1,44 +1,80 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { API_URL } from "../constants";
-import FormField from "../Components/FormField";
-import Alert from "../Components/Alert";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import api from '../api/Axios';
+import Field from '../Components/Field';
+import Notice from '../Components/Notice';
+import { errorMessage } from '../utils';
+
+const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 
 export default function Register() {
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
-  const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' });
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
+    setMessage('');
+
+    const found = {};
+    if (form.name.trim().length < 2) found.name = 'Enter your full name.';
+    if (!EMAIL_PATTERN.test(form.email.trim()))
+      found.email = 'Enter a valid email address, for example name@ucu.ac.ug.';
+    if (form.password.length < 6) found.password = 'Use a password of at least 6 characters.';
+    if (form.confirm !== form.password) found.confirm = 'The two passwords must match.';
+    setErrors(found);
+    if (Object.keys(found).length) return;
+
+    setLoading(true);
     try {
-      const res = await fetch(`${API_URL}/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+      await api.post('/auth/register', {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        password: form.password,
       });
-      const data = await res.json();
-      if (!res.ok) return setError(data.message || "Registration failed");
-      navigate("/login");
-    } catch {
-      setError("Cannot reach the server. Is the backend running on port 5000?");
+      navigate('/login', { state: { registered: true } });
+    } catch (err) {
+      setMessage(errorMessage(err, 'Could not create your account.'));
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: "40px auto", padding: 16 }}>
-      <h2>Register</h2>
-      <Alert message={error} />
-      <form onSubmit={handleSubmit}>
-        <FormField label="Full name" name="name" value={form.name} onChange={handleChange} />
-        <FormField label="Email" type="email" name="email" value={form.email} onChange={handleChange} />
-        <FormField label="Password" type="password" name="password" value={form.password} onChange={handleChange} />
-        <button type="submit">Create account</button>
+    <section>
+      <h1>Create an account</h1>
+      <Notice>{message}</Notice>
+
+      <form className="form" onSubmit={handleSubmit} noValidate>
+        <Field id="name" label="Full name" error={errors.name}>
+          <input name="name" type="text" autoComplete="name" value={form.name} onChange={handleChange} />
+        </Field>
+
+        <Field id="email" label="Email" error={errors.email}>
+          <input name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} />
+        </Field>
+
+        <Field id="password" label="Password" hint="At least 6 characters." error={errors.password}>
+          <input name="password" type="password" autoComplete="new-password" value={form.password} onChange={handleChange} />
+        </Field>
+
+        <Field id="confirm" label="Confirm password" error={errors.confirm}>
+          <input name="confirm" type="password" autoComplete="new-password" value={form.confirm} onChange={handleChange} />
+        </Field>
+
+        <button className="button" type="submit" disabled={loading}>
+          {loading ? 'Creating account...' : 'Register'}
+        </button>
       </form>
-    </div>
+
+      <p>
+        Already registered? <Link to="/login">Log in</Link>
+      </p>
+    </section>
   );
 }

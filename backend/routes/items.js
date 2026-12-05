@@ -4,8 +4,9 @@ const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
 
-const db = require('../config/db').promise();
+const db = require('../config/Db').promise();
 const { requireAuth } = require('../middleware/auth');
+const { handle } = require('../utils/handle');
 
 const router = express.Router();
 
@@ -13,11 +14,14 @@ const router = express.Router();
 /* Photo upload (optional, JPG / PNG / WebP, max 2 MB)                 */
 /* ------------------------------------------------------------------ */
 
+const UPLOAD_DIR = path.join(__dirname, '..', 'uploads');
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 const upload = multer({
   storage: multer.diskStorage({
-    destination: 'uploads/',
+    destination: UPLOAD_DIR,
     filename: (req, file, cb) => {
       const randomName = crypto.randomBytes(12).toString('hex');
       cb(null, randomName + path.extname(file.originalname).toLowerCase());
@@ -44,22 +48,13 @@ function uploadPhoto(req, res, next) {
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
-// Wraps an async route so any unexpected error becomes a 500 response
-function handle(fn) {
-  return (req, res) =>
-    fn(req, res).catch((err) => {
-      console.error(err);
-      res.status(500).json({ message: 'Something went wrong. Please try again.' });
-    });
-}
-
 // Sends an error response and deletes the uploaded photo, if there is one
 function reject(req, res, status, body) {
   if (req.file) fs.unlink(req.file.path, () => {});
   return res.status(status).json(body);
 }
 
-// Returns an object of field errors. Empty object means the report is valid.
+// Returns an object of field errors. An empty object means the report is valid.
 function validateReport(body, type) {
   const { title, category, description, item_date, location, private_details } = body;
   const errors = {};
@@ -243,6 +238,9 @@ router.put(
         item.id,
       ]
     );
+
+    // Remove the old photo file if it was replaced
+    if (req.file && item.photo) fs.unlink(path.join(UPLOAD_DIR, item.photo), () => {});
 
     res.json({ message: 'Report updated.' });
   })

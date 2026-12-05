@@ -1,34 +1,26 @@
-import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import logo from "../assets/UCU.jpeg";
+import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { homeFor } from '../utils';
 
 export default function Home() {
   const { user } = useAuth();
 
   return (
-    <main className="container">
-      <img
-        src={logo}
-        alt="Uganda Christian University logo"
-        style={{ height: 150, display: "block", margin: "0 auto 30px" }}
-      />
-      <h2>UCU Campus Lost and Found</h2> 
-      <p>Report a lost item or check if someone has found it.</p>
+    <section>
+      <h1>UCU Campus Lost and Found</h1>
+      <p>
+        Lost something on campus, or found something that belongs to someone else? Report it here
+        and help it get back to its owner.
+      </p>
 
       {user ? (
-        <>
-          <p>Welcome back, {user.name || user.email}.</p>
-          <Link to="/report">Report an item</Link>
-          {" | "}
-          <Link to="/my-reports">My reports</Link>
-        </>
+        <Link className="button" to={homeFor(user)}>Go to your dashboard</Link>
       ) : (
-        <>
-          <Link to="/login">Login</Link>
-          {" | "}
-          <Link to="/register">Register</Link>
-        </>
+        <div className="button-row">
+          <Link className="button" to="/login">Log in</Link>
+          <Link className="button button-secondary" to="/register">Create an account</Link>
+        </div>
       )}
-    </main>
+    </section>
   );
 }

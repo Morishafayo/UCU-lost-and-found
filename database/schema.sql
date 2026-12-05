@@ -1,53 +1,45 @@
-DROP DATABASE IF EXISTS ucu_lost_and_found;
-CREATE DATABASE ucu_lost_and_found
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS ucu_lost_and_found;
 USE ucu_lost_and_found;
 
-CREATE TABLE users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(100) NOT NULL,
-  email VARCHAR(150) NOT NULL UNIQUE,
+CREATE TABLE IF NOT EXISTS users (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  name          VARCHAR(100) NOT NULL,
+  email         VARCHAR(150) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
-  role ENUM('student', 'admin') NOT NULL DEFAULT 'student',
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+  role          ENUM('student', 'admin') NOT NULL DEFAULT 'student',
+  created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
-CREATE TABLE categories (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(50) NOT NULL UNIQUE
-) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS items (
+  id              INT AUTO_INCREMENT PRIMARY KEY,
+  user_id         INT NOT NULL,
+  type            ENUM('lost', 'found') NOT NULL,
+  title           VARCHAR(150) NOT NULL,
+  category        VARCHAR(60)  NOT NULL,
+  description     TEXT NOT NULL,
+  private_details TEXT NULL,
+  item_date       DATE NOT NULL,
+  location        VARCHAR(100) NOT NULL,
+  photo           VARCHAR(255) NULL,
+  status          ENUM('open', 'returned') NOT NULL DEFAULT 'open',
+  created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
 
-CREATE TABLE items (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  category_id INT NOT NULL,
-  type ENUM('lost', 'found') NOT NULL,
-  title VARCHAR(150) NOT NULL,
-  description TEXT NOT NULL,
-  location VARCHAR(150) NOT NULL,
-  date_reported DATE NOT NULL,
-  photo_path VARCHAR(255) NULL,
-  status ENUM('active', 'resolved') NOT NULL DEFAULT 'active',
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-  FOREIGN KEY (category_id) REFERENCES categories(id),
-  INDEX idx_items_status_type (status, type),
-  INDEX idx_items_title (title)
-) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS claims (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  item_id     INT NOT NULL,
+  claimant_id INT NOT NULL,
+  evidence    TEXT NOT NULL,
+  status      ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
+  admin_reason TEXT NULL,
+  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  -- Database-level guard: only one approved claim per item
+  approved_item_id INT GENERATED ALWAYS AS (CASE WHEN status = 'approved' THEN item_id ELSE NULL END) STORED,
+  UNIQUE KEY one_approved_claim_per_item (approved_item_id),
+  FOREIGN KEY (item_id) REFERENCES items(id),
+  FOREIGN KEY (claimant_id) REFERENCES users(id)
+);
 
-CREATE TABLE claims (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  item_id INT NOT NULL,
-  user_id INT NOT NULL,
-  message TEXT NOT NULL,
-  status ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE,
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-  UNIQUE KEY uq_claim_once (item_id, user_id)
-) ENGINE=InnoDB;
-
-INSERT INTO categories (name) VALUES
-  ('Bags'), ('Phones and electronics'), ('IDs and cards'),
-  ('Keys'), ('Clothing'), ('Books and stationery'), ('Other');
+-- Make one user an administrator (change the email, then run this once):
+-- UPDATE users SET role = 'admin' WHERE email = 'admin@ucu.ac.ug';

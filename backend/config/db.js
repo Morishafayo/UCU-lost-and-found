@@ -7,6 +7,7 @@ const db = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   port: process.env.DB_PORT,
+  dateStrings: ['DATE'], // item dates stay as "YYYY-MM-DD" (no time-zone shifts)
   waitForConnections: true,
   connectionLimit: 10,
 });

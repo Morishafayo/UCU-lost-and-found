@@ -292,3 +292,37 @@
     padding: 12px 28px;
   }
 }
+.dashboard-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-card a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  color: #111827;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid #6b7280;
+  border-radius: 8px;
+}
+
+.dashboard-card a:hover {
+  background: #eff6ff;
+  border-color: #1d4ed8;
+}
+
+.dashboard-card a:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.dashboard-card span {
+  font-size: 0.9rem;
+  color: #4b5563;
+}

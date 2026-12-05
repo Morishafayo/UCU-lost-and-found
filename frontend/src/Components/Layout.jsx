@@ -1,28 +1,14 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import "./Layout.css";
+import { Outlet } from 'react-router-dom';
+import TopNav from './TopNav';
 
 export default function Layout() {
-  const navigate = useNavigate();
-
-  const logout = () => {
-    localStorage.removeItem("token");
-    navigate("/login");
-  };
-
   return (
-    <div className="app">
-      <aside className="sidebar">
-        <NavLink to="/" end>Home</NavLink>
-      
-      </aside>
-
-      <div className="main">
-        <header className="topbar">
-        </header>
-        <div className="content">
-          <Outlet />
-        </div>
-      </div>
-    </div>
+    <>
+      <a className="skip-link" href="#main">Skip to main content</a>
+      <TopNav />
+      <main id="main" className="page">
+        <Outlet />
+      </main>
+    </>
   );
 }

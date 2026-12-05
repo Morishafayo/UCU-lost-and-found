@@ -1,27 +1,59 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext'; // use your own hook name
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { homeFor } from '../utils';
 
+const PUBLIC_LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/login', label: 'Login' },
+  { to: '/register', label: 'Register' },
+];
+
+const STUDENT_LINKS = [
+  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/report', label: 'Report item' },
+  { to: '/items', label: 'Browse' },
+  { to: '/my-reports', label: 'My reports' },
+  { to: '/my-claims', label: 'My claims' },
+];
+
+const ADMIN_LINKS = [
+  { to: '/admin', label: 'Dashboard' },
+  { to: '/admin/items', label: 'All items' },
+  { to: '/admin/claims', label: 'Claims' },
+];
 
 export default function TopNav() {
   const { user, logout } = useAuth();
-  const nav = useNavigate();
+  const navigate = useNavigate();
+
+  const links = !user ? PUBLIC_LINKS : user.role === 'admin' ? ADMIN_LINKS : STUDENT_LINKS;
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
+
   return (
-    <header style={{ display:'flex', justifyContent:'space-between', padding:'10px 16px', background:'#4a1d3d' }}>
-      <Link to="/" style={{ color:'#fff', fontWeight:700 }}>UCU Lost &amp; Found</Link>
-      <nav style={{ display:'flex', gap:12 }}>
-        {!user ? (<>
-          <Link style={{color:'#fff'}} to="/login">Login</Link>
-          <Link style={{color:'#fff'}} to="/register">Register</Link>
-        </>) : (<>
-          <Link style={{color:'#fff'}} to={user.role === 'admin' ? '/admin' : '/dashboard'}>Dashboard</Link>
-          <button
-  type="button"
-  onClick={() => { logout(); nav('/login'); }}
-  style={{ color: '#fff', background: 'transparent', border: '1px solid #fff', borderRadius: 6, padding: '4px 12px', cursor: 'pointer' }}
->
-  Log out
-</button>
-        </>)}
+    <header className="topnav">
+      <Link to={user ? homeFor(user) : '/'} className="brand">
+        UCU Lost &amp; Found
+      </Link>
+
+      <nav aria-label="Main">
+        <ul>
+          {links.map((link) => (
+            <li key={link.to}>
+              <NavLink to={link.to} end>{link.label}</NavLink>
+            </li>
+          ))}
+          {user && (
+            <li>
+              <button type="button" className="link-button" onClick={handleLogout}>
+                Log out
+              </button>
+            </li>
+          )}
+        </ul>
       </nav>
     </header>
   );
