@@ -1,5 +1,5 @@
 const express = require('express');
-const db = require('../config/Db').promise();
+const db = require('../config/db');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
 const { handle, ClientError } = require('../utils/handle');
 
@@ -14,7 +14,7 @@ router.use(requireAuth, requireAdmin);
 
 // Runs work(conn) inside a database transaction
 async function inTransaction(work) {
-  const conn = await db.getConnection();
+  const conn = await db.promise().getConnection();
   try {
     await conn.beginTransaction();
     const result = await work(conn);
