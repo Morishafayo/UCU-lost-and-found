@@ -17,20 +17,24 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   // Already logged in: go straight to your own page
   if (user) return <Navigate to={homeFor(user)} replace />;
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage('');
 
     const found = {};
-    if (!EMAIL_PATTERN.test(form.email.trim()))
+    if (!EMAIL_PATTERN.test(form.email.trim())) {
       found.email = 'Enter a valid email address, for example name@ucu.ac.ug.';
+    }
     if (!form.password) found.password = 'Enter your password.';
+
     setErrors(found);
     if (Object.keys(found).length) return;
 
@@ -54,17 +58,41 @@ export default function Login() {
       <h1>Log in</h1>
 
       {location.state?.registered && (
-        <Notice type="success">Your account was created. Log in to continue.</Notice>
+        <Notice type="success">
+          Your account was created. Log in to continue.
+        </Notice>
       )}
       <Notice>{message}</Notice>
 
       <form className="form" onSubmit={handleSubmit} noValidate>
         <Field id="email" label="Email" error={errors.email}>
-          <input name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} />
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={form.email}
+            onChange={handleChange}
+          />
         </Field>
 
         <Field id="password" label="Password" error={errors.password}>
-          <input name="password" type="password" autoComplete="current-password" value={form.password} onChange={handleChange} />
+          <div className="password-field">
+            <input
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              value={form.password}
+              onChange={handleChange}
+            />
+            <button
+              type="button"
+              className="toggle-btn"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? '🙈' : '👁️'}
+            </button>
+          </div>
         </Field>
 
         <button className="button" type="submit" disabled={loading}>

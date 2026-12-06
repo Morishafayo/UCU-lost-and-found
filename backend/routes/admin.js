@@ -1,5 +1,6 @@
 const express = require('express');
 const db = require('../config/db');
+const db =db.promise();
 const { requireAuth, requireAdmin } = require('../middleware/auth');
 const { handle, ClientError } = require('../utils/handle');
 
@@ -14,7 +15,7 @@ router.use(requireAuth, requireAdmin);
 
 // Runs work(conn) inside a database transaction
 async function inTransaction(work) {
-  const conn = await db.promise().getConnection();
+const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
     const result = await work(conn);
@@ -62,7 +63,7 @@ router.get(
 router.get(
   '/claims',
   handle(async (req, res) => {
-    const [rows] = await db.query(
+    const [rows] = await db.query((
       `SELECT c.id, c.item_id, c.status, c.evidence, c.admin_reason, c.created_at,
               i.title, i.status AS item_status, i.private_details,
               u.name AS claimant_name, u.email AS claimant_email
@@ -70,7 +71,7 @@ router.get(
          JOIN items i ON i.id = c.item_id
          JOIN users u ON u.id = c.claimant_id
         ORDER BY c.created_at DESC`
-    );
+    ));
     res.json(rows);
   })
 );

@@ -14,8 +14,21 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
+
+  const toggleButton = (
+    <button
+      type="button"
+      className="toggle-btn"
+      onClick={() => setShowPassword(!showPassword)}
+      aria-label={showPassword ? 'Hide password' : 'Show password'}
+    >
+      {showPassword ? '🙈' : '👁️'}
+    </button>
+  );
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,10 +36,16 @@ export default function Register() {
 
     const found = {};
     if (form.name.trim().length < 2) found.name = 'Enter your full name.';
-    if (!EMAIL_PATTERN.test(form.email.trim()))
+    if (!EMAIL_PATTERN.test(form.email.trim())) {
       found.email = 'Enter a valid email address, for example name@ucu.ac.ug.';
-    if (form.password.length < 6) found.password = 'Use a password of at least 6 characters.';
-    if (form.confirm !== form.password) found.confirm = 'The two passwords must match.';
+    }
+    if (form.password.length < 6) {
+      found.password = 'Use a password of at least 6 characters.';
+    }
+    if (form.confirm !== form.password) {
+      found.confirm = 'The two passwords must match.';
+    }
+
     setErrors(found);
     if (Object.keys(found).length) return;
 
@@ -52,19 +71,54 @@ export default function Register() {
 
       <form className="form" onSubmit={handleSubmit} noValidate>
         <Field id="name" label="Full name" error={errors.name}>
-          <input name="name" type="text" autoComplete="name" value={form.name} onChange={handleChange} />
+          <input
+            name="name"
+            type="text"
+            autoComplete="name"
+            value={form.name}
+            onChange={handleChange}
+          />
         </Field>
 
         <Field id="email" label="Email" error={errors.email}>
-          <input name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} />
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={form.email}
+            onChange={handleChange}
+          />
         </Field>
 
-        <Field id="password" label="Password" hint="At least 6 characters." error={errors.password}>
-          <input name="password" type="password" autoComplete="new-password" value={form.password} onChange={handleChange} />
+        <Field
+          id="password"
+          label="Password"
+          hint="At least 6 characters."
+          error={errors.password}
+        >
+          <div className="password-field">
+            <input
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="new-password"
+              value={form.password}
+              onChange={handleChange}
+            />
+            {toggleButton}
+          </div>
         </Field>
 
         <Field id="confirm" label="Confirm password" error={errors.confirm}>
-          <input name="confirm" type="password" autoComplete="new-password" value={form.confirm} onChange={handleChange} />
+          <div className="password-field">
+            <input
+              name="confirm"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="new-password"
+              value={form.confirm}
+              onChange={handleChange}
+            />
+            {toggleButton}
+          </div>
         </Field>
 
         <button className="button" type="submit" disabled={loading}>

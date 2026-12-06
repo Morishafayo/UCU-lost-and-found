@@ -4,7 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 
-const db = require('../config/db').promise();
+const db = require('./config/db').promise();
 
 if (!process.env.JWT_SECRET) {
   console.warn('WARNING: JWT_SECRET is missing in .env. Logins will fail.');
