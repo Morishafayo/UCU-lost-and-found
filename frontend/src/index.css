@@ -166,13 +166,24 @@ code {
   max-width: 420px;
 }
 
-.form label {
-  display: block;
-  margin-bottom: 6px;
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 420px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
   font-weight: 600;
 }
 
-.form input {
+.field input {
   width: 100%;
   padding: 10px 12px;
   font-size: 1rem;
@@ -181,15 +192,27 @@ code {
   box-sizing: border-box;
 }
 
-.form input:focus {
+.field input:focus {
   outline: 2px solid #1d4ed8;
   outline-offset: 1px;
+}
+
+.field-hint {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.field-error {
+  font-size: 0.9rem;
+  color: #b91c1c;
 }
 
 .form .button {
   align-self: flex-start;
   margin-top: 4px;
 }
+
+
 
 /* Password field with the eye inside */
 .password-field {
