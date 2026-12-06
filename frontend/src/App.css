@@ -221,7 +221,7 @@
 .form-field textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 10px 12px;
+  padding: 15px 20px;
   font: inherit;
   color: #111827;
   background: #ffffff;
@@ -260,7 +260,7 @@
   color: #7f1d1d;
   background: #fef2f2;
   border: 1px solid #fca5a5;
-  border-radius: 8px;
+  border-radius: 15px;
 }
 
 /* ---------- Submit button ---------- */

@@ -131,7 +131,7 @@ code {
 
 .button-row {
   display: flex;
-  gap: 12px;
+  gap: 15px;
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -144,7 +144,7 @@ code {
 
 .password-field input {
   width: 100%;
-  padding-right: 44px;
+  padding-right: 50px;
   box-sizing: border-box;
 }
 
@@ -162,8 +162,8 @@ code {
 .form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  max-width: 420px;
+  gap: 25px;
+  max-width: 520px;
 }
 
 .form {
@@ -241,5 +241,5 @@ code {
 }
 
 .page p {
-  margin-top: 20px;
+  margin-top: 30px;
 }
