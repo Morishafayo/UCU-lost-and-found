@@ -1,6 +1,5 @@
 const express = require('express');
-const db = require('../config/db');
-const db =db.promise();
+const db = require('../config/db').promise();
 const { requireAuth, requireAdmin } = require('../middleware/auth');
 const { handle, ClientError } = require('../utils/handle');
 
