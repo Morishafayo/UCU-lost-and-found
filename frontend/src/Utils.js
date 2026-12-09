@@ -1,4 +1,4 @@
-export const API_ORIGIN = 'http://localhost:5000';
+export const API_ORIGIN = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 // Where each kind of user lands after logging in
 export const homeFor = (user) => (user?.role === 'admin' ? '/admin' : '/dashboard');

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { API_ORIGIN } from '../utils';
+import { API_ORIGIN } from '../Utils';
 
 const api = axios.create({ baseURL: `${API_ORIGIN}/api` });
 
